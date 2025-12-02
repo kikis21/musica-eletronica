@@ -1,0 +1,595 @@
+/* ========================================
+   1. VARIÁVEIS DE TEMA (MODO NEON/CYBERPULSE)
+   ======================================== */
+:root {
+    /* Cores Padrão (Tema Claro/Off) */
+    --color-text-light: #333;
+    --color-bg-light: #821495;
+    --color-link-light: #15076e;
+    
+    /* Cores Neon (Tema Escuro/On) */
+    --color-bg-dark: #0a0a0c;
+    --color-text-dark: #fae0f3;
+    --color-accent-primary: #00fffb; /* Ciano Neon Principal */
+    --color-accent-secondary: #ff00ff; /* Magenta Neon Secundário */
+    --color-btn-bg: #00fffb;
+    --color-btn-text: #000000;
+    --color-border-dark: #333;
+    --color-shadow-primary: 0 0 10px rgba(0, 255, 251, 0.7);
+    --color-shadow-secondary: 0 0 10px rgba(255, 0, 255, 0.7);
+    
+    /* Tipografia */
+    --font-heading: 'Audiowide', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* Aplicação das Cores do Tema */
+body {
+    transition: background-color 0.5s, color 0.5s;
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+/* Tema NEON (data-theme="on") */
+body[data-theme="on"] {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-dark);
+}
+
+body[data-theme="on"] h1,
+body[data-theme="on"] h2,
+body[data-theme="on"] h3 {
+    color: var(--color-text-dark);
+}
+
+/* Tema Claro (data-theme="off") - Fallback */
+body[data-theme="off"] {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-light);
+}
+
+/* ========================================
+   2. EFEITOS DE BRILHO E ANIMAÇÕES (NEON)
+   ======================================== */
+
+/* Título com Brilho Neon */
+.glow-title {
+    font-family: var(--font-heading);
+    font-size: 4em;
+    text-transform: uppercase;
+    animation: pulse-shadow 4s infinite alternate;
+    text-shadow: var(--color-shadow-primary);
+}
+
+/* Animação de Pulsar para Títulos */
+@keyframes pulse-shadow {
+    0% {
+        text-shadow: 0 0 5px var(--color-accent-primary), 0 0 10px var(--color-accent-secondary);
+    }
+    100% {
+        text-shadow: 0 0 15px var(--color-accent-primary), 0 0 30px var(--color-accent-secondary), 0 0 45px var(--color-accent-primary);
+    }
+}
+
+/* Efeito Hover em Elementos Interativos */
+.interactive-element:hover {
+    box-shadow: 0 0 15px var(--color-accent-primary), 0 0 30px var(--color-accent-secondary);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+/* Borda dos Elementos Neon */
+.card, .contact-form, .dj-profile, .festival-item {
+    border: 1px solid rgba(0, 255, 251, 0.3);
+    border-radius: 8px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Botões com Efeito Neon */
+.btn-primary {
+    background-color: var(--color-btn-bg);
+    color: var(--color-btn-text);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(0, 255, 251, 0.5);
+}
+
+.btn-primary:hover {
+    background-color: #ffffff;
+    box-shadow: 0 0 20px var(--color-accent-primary), 0 0 40px var(--color-accent-primary);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--color-accent-primary);
+    border: 2px solid var(--color-accent-primary);
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    transition: all 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: var(--color-accent-primary);
+    color: var(--color-bg-dark);
+    box-shadow: 0 0 10px var(--color-accent-primary);
+}
+
+
+/* ========================================
+   3. LAYOUT GERAL E COMPONENTES
+   ======================================== */
+   
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-accent-primary);
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--color-accent-secondary);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section.dark {
+    background-color: rgba(0, 0, 0, 0.5); /* Levemente mais escuro */
+}
+
+/* Split Layout */
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    .split {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   4. TOPBAR e NAVBAR (CABEÇALHO)
+   ======================================== */
+.topbar {
+    background: rgba(10, 10, 12, 0.8);
+    backdrop-filter: blur(5px);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--color-accent-primary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: baseline;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+    margin-right: 10px;
+}
+
+.tag {
+    font-size: 0.8em;
+    color: var(--color-accent-secondary);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+#theme-toggle {
+    background: transparent;
+    border: 1px solid var(--color-accent-primary);
+    color: var(--color-accent-primary);
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 5px rgba(0, 255, 251, 0.5);
+}
+
+#theme-toggle:hover {
+    background: var(--color-accent-primary);
+    color: var(--color-bg-dark);
+}
+
+.neon-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-accent-secondary);
+}
+
+#audio-vol {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100px;
+    height: 5px;
+    background: var(--color-border-dark);
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+}
+
+#audio-vol::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--color-accent-secondary);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--color-accent-secondary);
+}
+
+
+.navbar {
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border-dark);
+}
+
+.navbar a {
+    color: var(--color-text-dark);
+    padding: 8px 15px;
+    margin: 0 5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: var(--color-accent-primary);
+    transition: width 0.3s ease, left 0.3s ease;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+    left: 0;
+    box-shadow: var(--color-shadow-primary);
+}
+
+
+/* ========================================
+   5. SEÇÃO HERO E O BRILHO ESCORRENDO (DRIPPING GLOW)
+   ======================================== */
+.hero {
+    position: relative;
+    overflow: hidden; /* **ESSENCIAL** para conter a animação */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px;
+    z-index: 1; 
+}
+
+/* KEYFRAMES PARA O EFEITO DE BRILHO ESCORRENDO */
+@keyframes dripping-glow {
+    0% {
+        transform: translateY(-100%) scaleY(0.1); 
+        opacity: 0.1;
+    }
+    10% {
+        opacity: 0.4;
+    }
+    50% {
+        transform: translateY(0) scaleY(1); 
+        opacity: 1;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(100%) scaleY(0.1); 
+        opacity: 0.1;
+    }
+}
+
+/* Efeito Principal do Escorrimento (Ciano) */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -100%; 
+    left: 0;
+    width: 100%;
+    height: 300%; 
+    background: linear-gradient(
+        to bottom,
+        transparent, 
+        rgba(0, 255, 251, 0.4), 
+        transparent
+    );
+    
+    filter: blur(5px); 
+    mix-blend-mode: screen; 
+    pointer-events: none; 
+    z-index: 0; 
+    
+    animation: 
+        dripping-glow 8s infinite cubic-bezier(0.42, 0, 0.58, 1) alternate; 
+    animation-delay: 2s; 
+}
+
+/* Efeito Secundário do Escorrimento (Magenta) */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 50%; 
+    width: 50%; 
+    height: 300%; 
+    background: linear-gradient(
+        to bottom,
+        transparent, 
+        rgba(255, 0, 255, 0.3), 
+        transparent
+    );
+    filter: blur(10px);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 0; 
+    
+    animation: 
+        dripping-glow 6s infinite cubic-bezier(0.68, -0.55, 0.265, 1.55) reverse; 
+    animation-delay: 4s; 
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.hero .lead {
+    font-size: 1.2em;
+    margin: 20px 0 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-ctas a {
+    margin: 0 10px;
+}
+
+/* Background Canvas (Efeito de Ruído/Pulso - Se JS estiver ativo) */
+#bg-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.1;
+    transition: opacity 0.5s;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 255, 251, 0.05),
+        rgba(255, 0, 255, 0.05) 1px,
+        transparent 1px,
+        transparent 10px
+    );
+}
+.pulsing {
+    animation: pulse-bg 3s infinite alternate;
+}
+
+@keyframes pulse-bg {
+    0% { opacity: 0.1; }
+    100% { opacity: 0.05; }
+}
+
+
+/* ========================================
+   6. SEÇÕES DE CONTEÚDO
+   ======================================== */
+.o-que-e-grid {
+    grid-template-columns: 2fr 1fr;
+}
+
+.culture-list li {
+    list-style: none;
+    margin-bottom: 10px;
+    padding-left: 0;
+    border-left: 3px solid var(--color-accent-secondary);
+    padding-left: 10px;
+}
+
+.culture-list i {
+    margin-right: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.genre-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.genre-card h3 {
+    font-family: var(--font-heading);
+    color: var(--color-accent-primary);
+    margin-bottom: 10px;
+}
+
+.genre-card .profile-link {
+    margin-top: auto; /* Empurra o link para baixo */
+    display: inline-block;
+    font-weight: 600;
+}
+
+.festival-item {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--color-accent-primary);
+    background: rgba(0, 255, 251, 0.05);
+}
+
+.festival-item h4 {
+    color: var(--color-accent-primary);
+    font-family: var(--font-heading);
+}
+
+.dj-profile {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+    background-color: rgba(255, 0, 255, 0.05);
+}
+
+.dj-profile h3 {
+    color: var(--color-accent-secondary);
+    font-family: var(--font-heading);
+}
+
+/* Contato */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--color-accent-primary);
+    color: var(--color-text-dark);
+    border-radius: 5px;
+    font-family: var(--font-body);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-btn.sent {
+    background-color: green;
+    box-shadow: 0 0 10px green;
+}
+
+
+/* ========================================
+   7. FOOTER
+   ======================================== */
+.footer {
+    background-color: var(--color-bg-dark);
+    border-top: 1px solid var(--color-border-dark);
+    padding: 30px 0;
+    text-align: center;
+    color: #999;
+}
+
+.social-links a {
+    color: var(--color-accent-secondary);
+    font-size: 1.5em;
+    margin: 0 10px;
+    transition: transform 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--color-accent-primary);
+    transform: scale(1.1);
+}
+
+/* ========================================
+   8. SCROLL REVEAL (JS)
+   ======================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   9. RESPONSIVIDADE
+   ======================================== */
+
+@media (max-width: 900px) {
+    .glow-title {
+        font-size: 3em;
+    }
+    .topbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .navbar {
+        flex-wrap: wrap;
+    }
+    .navbar a {
+        padding: 5px 10px;
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 500px) {
+    .glow-title {
+        font-size: 2.5em;
+    }
+    .controls {
+        flex-direction: column;
+        gap: 5px;
+    }
+    .hero-ctas {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+}

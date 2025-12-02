@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELECTROX | Música Eletrônica Neon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <meta name="description" content="Imersão total na cultura, vertentes e pulsação da música eletrônica contemporânea.">
+    <meta name="keywords" content="Música Eletrônica, EDM, Techno, House, Trance, Neon, Cyberpunk">
+</head>
+
+<body data-theme="on">
+
+    <header class="topbar">
+        <div class="brand">
+            <h1 class="logo">ELECTROX</h1>
+            <span class="tag">MÚSICA ELETRÔNICA</span>
+        </div>
+        
+        <div class="controls">
+            <button id="theme-toggle" aria-label="Alternar Tema Neon">
+                <i class="fas fa-lightbulb"></i> NEON: <span id="theme-state">ON</span>
+            </button>
+            <label for="audio-vol" class="neon-toggle">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" id="audio-vol" min="0" max="100" value="50">
+            </label>
+        </div>
+    </header>
+    
+    <nav class="navbar">
+        <a href="#o-que-e">O QUE É</a>
+        <a href="#vertentes">VERTENTES</a>
+        <a href="#cultura">CULTURA</a>
+        <a href="#djs">DJs</a>
+        <a href="#multimedia">MULTIMÍDIA</a>
+        <a href="#contato">CONTATO</a>
+    </nav>
+
+    <main>
+        <section class="hero" id="hero">
+            <div id="bg-canvas" data-effect="noise"></div> 
+            
+            <div class="hero-inner">
+                <h2 class="glow-title">O RITMO DO FUTURO</h2>
+                <p class="lead">
+                    Imersão total na cultura, vertentes e pulsação da música eletrônica contemporânea.
+                </p>
+        
+        <section class="section dark" id="o-que-e">
+            <div class="container">
+                <h2 class="reveal">O Que É Música Eletrônica</h2>
+                
+                <div class="split o-que-e-grid">
+                    <div class="reveal">
+                        <h3>A Gênese do Som</h3>
+                        <p>
+                            A música eletrônica (Electronic Dance Music - EDM) é um gênero vasto que utiliza **instrumentos eletrônicos digitais e equipamentos de áudio de ponta, como sintetizadores e softwares. Diferente dos gêneros acústicos, ela é definida pela sua produção, geralmente focada em criar uma experiência sonora intensa e rítmica, ideal para a dança.
+                        </p>
+                        <p>
+                            Sua origem remonta aos experimentos com música concreta e sintetizadores modulares nos anos 70, mas floresceu com a cultura clubbing dos anos 80 e 90, tornando-se o pilar da música moderna.
+                        </p>
+                    </div>
+                    <div class="reveal" style="transition-delay: 0.1s;">
+                        <h3>O Ciclo da Batida</h3>
+                        <ul class="culture-list">
+                            <li><i class="fas fa-microchip" style="color: var(--color-accent-secondary);"></i> Produção digital e sintética em DAWs (Digital Audio Workstations).</li>
+                            <li><i class="fas fa-clock" style="color: var(--color-accent-secondary);"></i> Ritmos repetitivos (loops) e batidas fortes 4/4.</li>
+                            <li><i class="fas fa-globe" style="color: var(--color-accent-secondary);"></i> Gênero altamente diversificado e globalizado.</li>
+                            <li><i class="fas fa-vr-cardboard" style="color: var(--color-accent-secondary);"></i> Experiência sensorial e imersiva em eventos e festivais.</li>
+                        </ul>
+                         
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" id="vertentes">
+            <div class="container">
+                <h2 class="reveal">Vertentes e Gêneros</h2>
+                
+                <div class="cards">
+                    <div class="card genre-card reveal interactive-element">
+                        <h3>Techno <i class="fas fa-robot"></i></h3>
+                        <p>Batidas repetitivas e hipnóticas, foco na textura e no groove. Originário de Detroit, representa a união homem-máquina. Perfeito para longas noites.</p>
+                        <a href="#" class="profile-link">Ver História</a>
+                    </div>
+                    <div class="card genre-card reveal interactive-element" style="transition-delay: 0.1s;">
+                        <h3>House <i class="fas fa-headphones"></i></h3>
+                        <p>Música de dança mais melódica e soul. Caracterizada pelo ritmo 4/4 e raízes no disco. Nascido em Chicago, é o coração da EDM.</p>
+                        <a href="#" class="profile-link">Ver História</a>
+                    </div>
+                    <div class="card genre-card reveal interactive-element" style="transition-delay: 0.2s;">
+                        <h3>Trance <i class="fas fa-meteor"></i></h3>
+                        <p>Sons progressivos e atmosféricos, criados para gerar euforia. O ritmo cresce e cai em longos 'drops'. Ideal para viagens sonoras.</p>
+                        <a href="#" class="profile-link">Ver História</a>
+                    </div>
+                    <div class="card genre-card reveal interactive-element" style="transition-delay: 0.3s;">
+                        <h3>Drum & Bass <i class="fas fa-drum"></i></h3>
+                        <p>Velocidade e complexidade rítmica. Linhas de baixo pesadas (sub-graves) e bateria sincopada. A vertente mais agressiva e rápida.</p>
+                        <a href="#" class="profile-link">Ver História</a>
+                    </div>
+                    <div class="card genre-card reveal interactive-card interactive-element" style="transition-delay: 0.4s;">
+                        <h3><i class="fas fa-question-circle"></i> Quiz Rápido</h3>
+                        <p>Qual seu gênero? Responda o quiz e descubra qual vertente combina mais com seu gosto.</p>
+                        <button class="btn btn-outline launch-quiz-btn">Iniciar Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section dark" id="cultura">
+            <div class="container">
+                <h2 class="reveal">A Cultura Global e os Festivais</h2>
+                
+                <div class="split">
+                    <div class="text-content reveal">
+                        <h3>A Experiência Coletiva</h3>
+                        <p>
+                            A cultura eletrônica vai além da música, englobando moda, arte visual e, crucialmente, o conceito de Comunidade**. Os festivais são a manifestação máxima, unindo milhões de pessoas em celebrações de liberdade e som.
+                        </p>
+                    </div>
+                    
+                    <div class="stats reveal" style="transition-delay: 0.2s;">
+                        <h3>Grandes Festivais</h3>
+                        <div class="festival-list">
+                            <div class="festival-item interactive-element"><h4>Tomorrowland (Bélgica)</h4><p>O palco dos sonhos da EDM global.</p></div>
+                            <div class="festival-item interactive-element"><h4>EDC (EUA)</h4><p>Experiência imersiva e visualmente intensa.</p></div>
+                            <div class="festival-item interactive-element"><h4>Time Warp (Alemanha)</h4><p>Foco total no Techno e na escuridão.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" id="djs">
+            <div class="container">
+                <h2 class="reveal">DJs e Produtores em Destaque</h2>
+                
+                <div class="ALOK">
+                    <div class="dj-profile reveal interactive-element">
+                        <h3>ALOK</h3>
+                        <p>Alok Achkar Peres Petrillo é um DJ e produtor musical brasileiro, mais conhecido por seu sucesso mundial de 2016 "Hear Me Now". É atualmente o terceiro melhor DJ do mundo segundo a revista britânica DJ Mag</p>
+                        <div class="embedded-player">
+                            </div>
+                        <a href="#" class="profile-link">Siga no Instagram <i class="fab fa-instagram"></i></a>
+                    </div>
+                    
+                    <div class="dj-profile reveal interactive-element" style="transition-delay: 0.1s;">
+                        <h3>David Guetta</h3>
+                        <p>Pierre David Guetta é um DJ e produtor musical francês. Ele já vendeu mais de 10 milhões de álbuns e 65 milhões de singles em todo o mundo, acumulando mais de 30 bilhões de streams no Spotify.</p>
+                        <div class="embedded-player">
+                            </div>
+                        <a href="#" class="profile-link">Siga no Spotify <i class="fab fa-spotify"></i></a>
+                    </div>
+                    
+                    <div class="dj-profile reveal interactive-element" style="transition-delay: 0.2s;">
+                        <h3>Martin Garrix</h3>
+                        <p>Martijn Gerard Garritsen, conhecido profissionalmente como Martin Garrix, é um DJ e produtor musical holandês. Ele foi classificado como o DJ número um na lista Top 100 DJs da DJ Mag por três anos consecutivos. É mais conhecido por seus singles "Animals", "In the Name of Love" e "Scared to Be Lonely".</p>
+                        <div class="embedded-player">
+                            </div>
+                        <a href="#" class="profile-link">Siga no YouTube <i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section dark" id="multimedia">
+            <div class="container">
+                <h2 class="reveal">Multimídia: Vídeos e Galeria</h2>
+                 
+                <div class="video-wrapper reveal" style="margin-bottom: 50px;">
+                    <h3>🔥 Documentário: A Ascensão da EDM</h3>
+                </div>
+
+                 <div class="video-wrapper">
+                    <!-- replace VIDEO_ID with real id -->
+                    <video width="600" height="400" controls>
+                        <source src="./assets/video.mp4" type="video/mp4">
+                        <!-- <source src="movie.ogg" type="video/ogg"> -->
+                        Your browser does not support the video tag.
+                    </video>
+                    <!-- <iframe src="video.mp4" title="Aftermovie" allowfullscreen></iframe> -->
+                </div>
+            </div>
+        </section>
+
+
+                <div class="gallery">
+                    </div>
+                
+                <div style="text-align: center; margin-top: 40px;" class="reveal">
+                    <button class="btn btn-primary open-gallery-btn">Ver Galeria Completa em Tela Cheia</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" id="contato">
+            <div class="container">
+                <h2 class="reveal">Junte-se ao Cyberpulse</h2>
+                
+                <div class="split">
+                    <div class="text-content reveal">
+                        <h3>Fique Conectado</h3>
+                        <p>Receba as últimas notícias sobre lançamentos de músicas, festivais e eventos exclusivos do mundo Cyberpulse. Inscreva-se em nossa newsletter!</p>
+                        <p class="stats reveal">
+                            <i class="fas fa-envelope-open-text" style="color: var(--color-accent-primary);"></i> Nunca enviamos spam.
+                        </p>
+                    </div>
+                    <div class="reveal" style="transition-delay: 0.1s;">
+                        <form class="contact-form">
+                            <input type="text" placeholder="Seu Nome de Usuário Neon" required>
+                            <input type="email" placeholder="Seu E-mail Válido" required>
+                            <textarea placeholder="Sua Mensagem / Dúvida (Opcional)"></textarea>
+                            <button type="submit" class="btn btn-primary submit-btn">
+                                Enviar Pulso <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2025 CYBERPULSE. O Ritmo do Futuro. </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Scroll Reveal Logic (Mantido)
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                    }
+                });
+            }, { threshold: 0.15 }); 
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+            
+            // 2. Theme Toggle Logic (Mantido)
+            const body = document.body;
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeState = document.getElementById('theme-state');
+
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = body.getAttribute('data-theme');
+                if (currentTheme === 'on') {
+                    body.setAttribute('data-theme', 'off');
+                    themeState.textContent = 'OFF';
+                } else {
+                    body.setAttribute('data-theme', 'on');
+                    themeState.textContent = 'ON';
+                }
+            });
+            
+            // 3. Controle de Volume (Feedback Visual Simulado)
+            const volumeSlider = document.getElementById('audio-vol');
+            
+            volumeSlider.addEventListener('input', () => {
+                const volume = volumeSlider.value;
+                // Exemplo de feedback visual: mudar a cor do slider com base no volume
+                volumeSlider.style.setProperty('--volume-level', `${volume}%`);
+            });
+
+            // 4. Efeito de Background (Simulação de Ruído/Pulso)
+            const bgCanvas = document.getElementById('bg-canvas');
+            if (bgCanvas) {
+                // Adiciona a classe 'pulsing' se o modo neon estiver ativado
+                if (body.getAttribute('data-theme') === 'on') {
+                    bgCanvas.classList.add('pulsing');
+                }
+                
+                // Remove/Adiciona o efeito ao mudar o tema
+                themeToggle.addEventListener('click', () => {
+                    if (body.getAttribute('data-theme') === 'on') {
+                        bgCanvas.classList.add('pulsing');
+                    } else {
+                        bgCanvas.classList.remove('pulsing');
+                    }
+                });
+            }
+
+            // 5. Feedback de Formulário (Simulação de Submissão)
+            document.querySelector('.contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = document.querySelector('.submit-btn');
+                
+                submitBtn.innerHTML = 'PULSO ENVIADO <i class="fas fa-check"></i>';
+                submitBtn.classList.add('sent');
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    submitBtn.innerHTML = 'Enviar Pulso <i class="fas fa-paper-plane"></i>';
+                    submitBtn.classList.remove('sent');
+                    submitBtn.disabled = false;
+                    // Resetar o formulário aqui, se fosse real
+                    e.target.reset();
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
